@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Конвертер конфигов в русские слова",
-    "alternateName": ["conf2words", "conf2ruwords", "веник", "venik"],
+    "alternateName": ["conf2words", "conf2ruwords" "веник", "venik"],
     "inLanguage": "ru",
     "description": "Бесплатный двусторонний конвертер VPN-конфигураций VLESS, VMess, Trojan, Shadowsocks, AmneziaWG и WireGuard в русские слова для обмена через мессенджеры.",
     "potentialAction": {
@@ -291,36 +291,37 @@
 <body>
   <header>
     <div>
-      <h1>Конвертер конфигов <span>в русские слова</span></h1>
+      <h1 id="siteTitle">Конвертер конфигов <span>в русские слова</span></h1>
     </div>
   </header>
 
   <main id="content">
-    <section class="textAreaWrapper configToWords" aria-label="Конвертация конфигурации в словесный код">
+    <section id="configToWordsSection" class="textAreaWrapper configToWords" aria-label="Конвертация конфигурации в словесный код">
       <div class="input">
-        <p>Ваш код конфигурации</p>
+        <p id="configInputLabel">Ваш код конфигурации</p>
         <textarea id="configInput" name="input" rows="20" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Ваш код конфигурации" placeholder="Вставьте конфигурацию…"></textarea>
       </div>
       <div class="output">
-        <p>Словесный код</p>
+        <p id="wordsOutputLabel">Словесный код</p>
         <textarea id="wordsOutput" name="output" rows="20" spellcheck="false" readonly aria-label="Словесный код" title="Если код длиннее лимита одного сообщения, он автоматически делится на нумерованные части. Кнопка копирует части по одной." placeholder="Здесь появится словесный код…"></textarea>
         <button name="copy" id="copyWords" type="button">Скопировать</button>
       </div>
     </section>
 
     <div class="telegram-cta-slot">
-      <a class="telegram-cta" href="https://t.me/venik2027/6" target="_blank" rel="noopener noreferrer">
+      <!-- Замените your_channel на имя вашего Telegram-канала или бота. -->
+      <a class="telegram-cta" id="telegramCta" href="https://t.me/venik2027/6" target="_blank" rel="noopener noreferrer">
         Сам HTML конвертер (файл), готовые коды для ботов MAX и VK в Telegram
       </a>
     </div>
 
-    <section class="textAreaWrapper wordsToConfig" aria-label="Обратная конвертация словесного кода в конфигурацию">
+    <section id="wordsToConfigSection" class="textAreaWrapper wordsToConfig" aria-label="Обратная конвертация словесного кода в конфигурацию">
       <div class="input">
-        <p>Ваш словесный код</p>
+        <p id="wordsInputLabel">Ваш словесный код</p>
         <textarea id="wordsInput" name="input" rows="20" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Ваш словесный код" placeholder="Вставьте словесный код…"></textarea>
       </div>
       <div class="output">
-        <p>Код конфигурации</p>
+        <p id="configOutputLabel">Код конфигурации</p>
         <textarea id="configOutput" name="output" rows="20" spellcheck="false" readonly aria-label="Восстановленная конфигурация" placeholder="Здесь появится конфигурация…"></textarea>
         <button name="copy" id="copyConfig" type="button">Скопировать</button>
       </div>
@@ -328,13 +329,79 @@
   </main>
 
   <div class="telegram-slot">
-    <a class="telegram-link" href="https://t.me/venik2027" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+    <a class="telegram-link" href="https://t.me/venik2027/" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 4.35 18.5 19.4c-.24 1.06-.87 1.32-1.77.82l-4.9-3.61-2.36 2.27c-.26.26-.48.48-.98.48l.35-4.98 9.07-8.2c.4-.35-.09-.55-.62-.2L6.08 13.1l-4.82-1.5c-1.05-.33-1.07-1.05.22-1.56L20.34 3.2c.87-.32 1.64.21 1.36 1.15Z"/></svg>
     </a>
   </div>
 
   <script>
     'use strict';
+
+    const MESSAGES = {
+  "title": "Конвертер конфигов в русские слова",
+  "titleLead": "Конвертер конфигов",
+  "titleAccent": "в русские слова",
+  "configInput": "Ваш код конфигурации",
+  "wordsOutput": "Словесный код",
+  "wordsInput": "Ваш словесный код",
+  "configOutput": "Код конфигурации",
+  "configPlaceholder": "Вставьте конфигурацию…",
+  "wordsPlaceholder": "Здесь появится словесный код…",
+  "wordsInputPlaceholder": "Вставьте словесный код…",
+  "configOutputPlaceholder": "Здесь появится конфигурация…",
+  "copy": "Скопировать",
+  "copyPart": "Скопировать часть {n}/{total}",
+  "copied": "Скопировано",
+  "copiedPart": "Скопировано {n}/{total}",
+  "telegramCta": "Сам HTML конвертер (файл), готовые коды для ботов MAX и VK в Telegram",
+  "description": "Бесплатный двусторонний конвертер VPN-конфигов VLESS, AmneziaWG, WireGuard и других протоколов в русские слова для передачи через MAX, VK, Яндекс, Авито и личные сообщения.",
+  "ogDescription": "Двустороннее кодирование VPN-конфигураций VLESS, AmneziaWG, WireGuard и других протоколов в русские слова для передачи через MAX, VK, Telegram и другие мессенджеры.",
+  "twitterDescription": "Кодируйте VPN-конфиги в русские слова и восстанавливайте их обратно. Для MAX, VK, Telegram, Яндекс Мессенджера, Авито и личных чатов.",
+  "ariaConfigInput": "Ваш код конфигурации",
+  "ariaWordsOutput": "Словесный код",
+  "ariaWordsInput": "Ваш словесный код",
+  "ariaConfigOutput": "Восстановленная конфигурация",
+  "sectionEncode": "Конвертация конфигурации в словесный код",
+  "sectionDecode": "Обратная конвертация словесного кода в конфигурацию",
+  "wordsOutputTitle": "Если код длиннее лимита одного сообщения, он автоматически делится на нумерованные части. Кнопка копирует части по одной.",
+  "invalidDictionary": "Внутренняя ошибка: словарь должен содержать 1024 уникальных слова.",
+  "compressionUnsupported": "Браузер не поддерживает встроенное сжатие. Откройте страницу в актуальном Chrome, Edge, Firefox или Safari.",
+  "dataTooLarge": "Размер данных превышает 8 МБ. Уменьшите конфигурацию.",
+  "configTooLarge": "Размер конфигурации превышает 8 МБ.",
+  "packingError": "Внутренняя ошибка упаковки данных.",
+  "digitError": "Внутренняя ошибка выбора слова.",
+  "historyError": "Повтор слова в пределах 256 позиций: возможно, текст повреждён или изменён.",
+  "headerError": "Неверный заголовок словесного кода. Вставьте полный текст, созданный этим конвертером.",
+  "unknownWord": "Неизвестное слово «{word}».",
+  "unknownWordDamaged": "Неизвестное слово «{word}». Возможно, текст повреждён.",
+  "invalidLength": "Некорректная длина данных или повреждённый код.",
+  "incomplete": "Код неполный: не хватает слов в конце.",
+  "damagedBlock": "Повреждённый блок данных. Проверьте текст.",
+  "restoreBlock": "Не удалось восстановить блок данных.",
+  "extraWords": "В коде есть лишние слова. Возможно, текст был изменён.",
+  "decompressError": "Не удалось восстановить данные: текст неполный, изменён или повреждён.",
+  "utfError": "Восстановленные данные не являются корректным UTF-8 текстом.",
+  "controlError": "Повреждён управляющий символ в данных.",
+  "packingBlockError": "Внутренняя ошибка упаковки блока.",
+  "dataHeaderError": "Слишком большой объём данных для заголовка.",
+  "longLineError": "Одна строка словесного кода превышает допустимую длину сообщения.",
+  "partLengthError": "Внутренняя ошибка: часть словесного кода превышает лимит сообщения.",
+  "invalidMarker": "Некорректный маркер части словесного кода.",
+  "partCountMismatch": "У частей словесного кода не совпадает общее количество.",
+  "partOrder": "Нарушен порядок частей: ожидалась часть {expected}/{total}, получена {actual}/{actualTotal}.",
+  "textBeforeParts": "Перед первой частью найден посторонний текст. Вставьте все части словесного кода целиком.",
+  "missingParts": "Получено {received} из {total} частей. Добавьте недостающие сообщения и вставьте все части вместе.",
+  "emptyPart": "Одна из частей словесного кода пустая.",
+  "copyError": "Браузер не разрешил доступ к буферу обмена.",
+  "copyFailed": "Не удалось скопировать текст.",
+  "genericError": "Не удалось выполнить преобразование.",
+  "partGroupMismatch": "Части относятся к разным кодам. Проверьте, что вы вставили сообщения одного преобразования."
+};
+
+    function tr(key, variables = {}) {
+      const template = MESSAGES[key] || key;
+      return template.replace(/\{(\w+)\}/g, (_, name) => String(variables[name] ?? `{${name}}`));
+    }
 
     // 1024 уникальных русских слова: короткие служебные слова, местоимения, глаголы и общеупотребительная лексика.
     // Имена собственные в словарь не включены.
@@ -351,7 +418,7 @@
       'PersistentKeepalive', 'Address', 'DNS', 'PresharedKey', 'Jc='
     ];
 
-    const MAGIC = ['начало'];
+    const SEED_WORD_COUNT = 2;
     const ESC = '\u0001';
     const MAX_DATA_BYTES = 8 * 1024 * 1024;
     const RECENT_HISTORY_SIZE = 256;
@@ -362,7 +429,6 @@
     // MAX ограничивает text 4000 символами; держим запас и выдаём части до 3900.
     const MESSAGE_TEXT_LIMIT = 4000;
     const MESSAGE_TARGET_LIMIT = 3900;
-    const PART_MARKER_PREFIX = '[[C2W:';
     const WORD_TO_INDEX = new Map(WORDS.map((word, index) => [word, index]));
     const PHRASE_TO_MARKER = new Map(PHRASES.map((phrase, index) => [phrase, String.fromCharCode(index + 2)]));
     const MARKER_TO_PHRASE = new Map(PHRASES.map((phrase, index) => [index + 2, phrase]));
@@ -388,8 +454,8 @@
     const copyWords = document.getElementById('copyWords');
     const copyConfig = document.getElementById('copyConfig');
 
-    if (WORDS.length !== 1024 || WORD_TO_INDEX.size !== 1024 || PHRASES.length > 30 || RADIX !== 768) {
-      throw new Error('Внутренняя ошибка: словарь должен содержать 1024 уникальных слова.');
+    if (WORDS.length !== 1024 || WORD_TO_INDEX.size !== 1024 || PHRASES.length > 30 || RADIX !== 768 || SEED_WORD_COUNT !== 2) {
+      throw new Error(tr('invalidDictionary'));
     }
 
     const revisions = { encode: 0, decode: 0 };
@@ -398,6 +464,7 @@
     let encodedMessages = [];
     let nextEncodedMessage = 0;
     let wordsCopyInProgress = false;
+
 
     function setFieldState(field, message, state = 'idle') {
       field.dataset.state = state;
@@ -420,7 +487,7 @@
       for (let i = 0; i < text.length; i++) {
         const code = text.charCodeAt(i);
         if (code === 1) {
-          if (i + 1 >= text.length) throw new Error('Повреждён управляющий символ в данных.');
+          if (i + 1 >= text.length) throw new Error(tr('controlError'));
           result += text[i + 1];
           i++;
         } else if (MARKER_TO_PHRASE.has(code)) {
@@ -434,7 +501,7 @@
 
     async function streamTransform(bytes, StreamClass, format, maxOutputBytes = MAX_DATA_BYTES) {
       if (typeof StreamClass !== 'function') {
-        throw new Error('Браузер не поддерживает встроенное сжатие. Откройте страницу в актуальном Chrome, Edge, Firefox или Safari.');
+        throw new Error(tr('compressionUnsupported'));
       }
       const stream = new StreamClass(format);
       const reader = stream.readable.getReader();
@@ -449,7 +516,7 @@
           total += value.byteLength;
           if (total > maxOutputBytes) {
             await reader.cancel();
-            throw new Error('Размер данных превышает 8 МБ. Уменьшите конфигурацию.');
+            throw new Error(tr('dataTooLarge'));
           }
           chunks.push(value);
         }
@@ -492,17 +559,72 @@
       return index;
     }
 
-    function createSequenceState() {
+    // Начальное состояние детерминированно строится из двух случайных слов-зёрен.
+    // Первые два слова входят в окно истории и тоже не могут повториться следующие 256 позиций.
+    // Остальные 254 позиции — псевдослучайная перестановка словаря, одинаково восстанавливаемая декодером.
+    function createSequenceState(seedA, seedB) {
+      if (!Number.isInteger(seedA) || !Number.isInteger(seedB) ||
+          seedA < 0 || seedB < 0 || seedA >= WORDS.length || seedB >= WORDS.length || seedA === seedB) {
+        throw new Error(tr('headerError'));
+      }
+
       const available = new Uint8Array(WORDS.length);
       const tree = new Int16Array(WORDS.length + 1);
       const history = new Uint16Array(RECENT_HISTORY_SIZE);
-      const seedStart = WORDS.length - RECENT_HISTORY_SIZE;
-      for (let i = 0; i < RECENT_HISTORY_SIZE; i++) history[i] = seedStart + i;
-      for (let i = 0; i < seedStart; i++) {
-        available[i] = 1;
-        fenwickAdd(tree, i, 1);
+      const candidates = [];
+      for (let i = 0; i < WORDS.length; i++) {
+        if (i !== seedA && i !== seedB) candidates.push(i);
       }
+
+      // Воспроизводимый xorshift32: одинаковая пара слов даёт одинаковую историю у кодера и декодера.
+      let randomState = (Math.imul(seedA + 1, 0x9E3779B1) ^ Math.imul(seedB + 1, 0x85EBCA77)) >>> 0;
+      if (randomState === 0) randomState = 0x6D2B79F5;
+      const nextRandom = () => {
+        randomState ^= randomState << 13;
+        randomState ^= randomState >>> 17;
+        randomState ^= randomState << 5;
+        return randomState >>> 0;
+      };
+
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = nextRandom() % (i + 1);
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+
+      const ghostHistoryCount = RECENT_HISTORY_SIZE - SEED_WORD_COUNT;
+      for (let i = 0; i < ghostHistoryCount; i++) history[i] = candidates[i];
+      history[ghostHistoryCount] = seedA;
+      history[ghostHistoryCount + 1] = seedB;
+
+      const unavailable = new Uint8Array(WORDS.length);
+      for (const wordIndex of history) unavailable[wordIndex] = 1;
+      for (let i = 0; i < WORDS.length; i++) {
+        if (!unavailable[i]) {
+          available[i] = 1;
+          fenwickAdd(tree, i, 1);
+        }
+      }
+
       return { available, tree, history, historyPosition: 0 };
+    }
+
+    function createRandomSeedPair() {
+      const randomValues = new Uint32Array(2);
+      if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+        globalThis.crypto.getRandomValues(randomValues);
+      } else {
+        randomValues[0] = Math.floor(Math.random() * 0x100000000);
+        randomValues[1] = Math.floor(Math.random() * 0x100000000);
+      }
+
+      const seedA = randomValues[0] % WORDS.length;
+      let seedB = randomValues[1] % (WORDS.length - 1);
+      if (seedB >= seedA) seedB++;
+      return [seedA, seedB];
+    }
+
+    function createPartGroupId(seedA, seedB) {
+      return seedA.toString(36).padStart(2, '0') + seedB.toString(36).padStart(2, '0');
     }
 
     function updateSequenceState(state, wordIndex) {
@@ -517,17 +639,17 @@
 
     function encodeDigitAsWordIndex(digit, state) {
       if (!Number.isInteger(digit) || digit < 0 || digit >= RADIX) {
-        throw new Error('Внутренняя ошибка упаковки данных.');
+        throw new Error(tr('packingError'));
       }
       const wordIndex = fenwickFindByOrder(state.tree, digit);
-      if (!state.available[wordIndex]) throw new Error('Внутренняя ошибка выбора слова.');
+      if (!state.available[wordIndex]) throw new Error(tr('digitError'));
       updateSequenceState(state, wordIndex);
       return wordIndex;
     }
 
     function decodeWordIndexAsDigit(wordIndex, state) {
       if (!state.available[wordIndex]) {
-        throw new Error('Повтор слова в пределах 256 позиций: возможно, текст повреждён или изменён.');
+        throw new Error(tr('historyError'));
       }
       const digit = fenwickPrefix(state.tree, wordIndex);
       updateSequenceState(state, wordIndex);
@@ -541,7 +663,7 @@
         digits[i] = Number(value % RADIX_BIG);
         value /= RADIX_BIG;
       }
-      if (value !== 0n) throw new Error('Слишком большой объём данных для заголовка.');
+      if (value !== 0n) throw new Error(tr('dataHeaderError'));
       return digits;
     }
 
@@ -560,17 +682,20 @@
         digits[i] = Number(remaining % RADIX_BIG);
         remaining /= RADIX_BIG;
       }
-      if (remaining !== 0n) throw new Error('Внутренняя ошибка упаковки блока.');
+      if (remaining !== 0n) throw new Error(tr('packingBlockError'));
       return digits;
     }
 
     async function encodeConfig(source) {
       const compacted = protectAndCompact(source);
       const utf8 = new TextEncoder().encode(compacted);
-      if (utf8.byteLength > MAX_DATA_BYTES) throw new Error('Размер конфигурации превышает 8 МБ.');
+      if (utf8.byteLength > MAX_DATA_BYTES) throw new Error(tr('configTooLarge'));
       const compressed = await streamTransform(utf8, CompressionStream, 'gzip', MAX_DATA_BYTES + 65536);
-      const sequenceState = createSequenceState();
-      const tokens = MAGIC.slice();
+      const [seedA, seedB] = createRandomSeedPair();
+      const sequenceState = createSequenceState(seedA, seedB);
+      // Вместо постоянного слова «начало» каждый код получает собственную случайную пару слов.
+      // Пара задаёт начальное состояние декодеру и одновременно входит в окно запрета повторов.
+      const tokens = [WORDS[seedA], WORDS[seedB]];
 
       // Длина сжатого потока записывается тремя цифрами основания 768.
       for (const digit of numberToBaseDigits(compressed.length, LENGTH_DIGITS)) {
@@ -587,7 +712,7 @@
         }
       }
 
-      return formatEncodedMessages(tokens);
+      return formatEncodedMessages(tokens, createPartGroupId(seedA, seedB));
     }
 
     function createWordLines(tokens) {
@@ -611,7 +736,7 @@
           currentLength = 0;
         }
         if (line.length > maxContentLength) {
-          throw new Error('Одна строка словесного кода превышает допустимую длину сообщения.');
+          throw new Error(tr('longLineError'));
         }
         currentLines.push(line);
         currentLength = currentLines.length === 1 ? line.length : currentLength + 1 + line.length;
@@ -621,7 +746,7 @@
       return messages;
     }
 
-    function formatEncodedMessages(tokens) {
+    function formatEncodedMessages(tokens, groupId) {
       const lines = createWordLines(tokens);
       let messages = packLinesIntoMessages(lines, MESSAGE_TARGET_LIMIT);
 
@@ -634,7 +759,7 @@
       // Так почти весь лимит 3900 символов остаётся полезному словесному коду.
       let estimatedTotal = messages.length;
       for (let attempt = 0; attempt < 8; attempt++) {
-        const longestHeader = `${PART_MARKER_PREFIX}${estimatedTotal}/${estimatedTotal}]]\n`;
+        const longestHeader = `[[${groupId}:${estimatedTotal}/${estimatedTotal}]]\n`;
         const contentLimit = MESSAGE_TARGET_LIMIT - longestHeader.length;
         messages = packLinesIntoMessages(lines, contentLimit);
         if (messages.length === estimatedTotal) break;
@@ -643,9 +768,9 @@
 
       const total = messages.length;
       const markedMessages = messages.map((message, index) => {
-        const marked = `${PART_MARKER_PREFIX}${index + 1}/${total}]]\n${message}`;
+        const marked = `[[${groupId}:${index + 1}/${total}]]\n${message}`;
         if (marked.length > MESSAGE_TARGET_LIMIT || marked.length > MESSAGE_TEXT_LIMIT) {
-          throw new Error('Внутренняя ошибка: часть словесного кода превышает лимит сообщения.');
+          throw new Error(tr('partLengthError'));
         }
         return marked;
       });
@@ -656,13 +781,14 @@
     function unwrapEncodedMessages(source) {
       const normalized = source.replace(/\r\n?/g, '\n');
       const lines = normalized.split('\n');
-      const markerPattern = /^\[\[C2W:(\d+)\/(\d+)\]\]$/i;
+      const markerPattern = /^\[\[([0-9a-z]{4}):(\d+)\/(\d+)\]\]$/i;
       const hasMarker = lines.some(line => markerPattern.test(line.trim()));
       if (!hasMarker) return source;
 
       const parts = [];
       let currentLines = null;
       let expectedTotal = null;
+      let expectedGroupId = null;
       let expectedPart = 1;
 
       for (const line of lines) {
@@ -670,51 +796,60 @@
         const match = markerPattern.exec(trimmed);
         if (match) {
           if (currentLines !== null) parts.push(currentLines.join('\n').trim());
-          const partNumber = Number(match[1]);
-          const total = Number(match[2]);
+          const groupId = match[1].toLowerCase();
+          const partNumber = Number(match[2]);
+          const total = Number(match[3]);
           if (!Number.isSafeInteger(partNumber) || !Number.isSafeInteger(total) || total < 2 || partNumber < 1 || partNumber > total) {
-            throw new Error('Некорректный маркер части словесного кода.');
+            throw new Error(tr('invalidMarker'));
           }
-          if (expectedTotal === null) expectedTotal = total;
-          if (total !== expectedTotal) throw new Error('У частей словесного кода не совпадает общее количество.');
+          if (expectedTotal === null) {
+            expectedTotal = total;
+            expectedGroupId = groupId;
+          }
+          if (total !== expectedTotal) throw new Error(tr('partCountMismatch'));
+          if (groupId !== expectedGroupId) throw new Error(tr('partGroupMismatch'));
           if (partNumber !== expectedPart) {
-            throw new Error(`Нарушен порядок частей: ожидалась часть ${expectedPart}/${expectedTotal}, получена ${partNumber}/${total}.`);
+            throw new Error(tr('partOrder', { expected: expectedPart, total: expectedTotal, actual: partNumber, actualTotal: total }));
           }
           expectedPart++;
           currentLines = [];
         } else if (currentLines !== null) {
           currentLines.push(line);
         } else if (trimmed) {
-          throw new Error('Перед первой частью найден посторонний текст. Вставьте все части словесного кода целиком.');
+          throw new Error(tr('textBeforeParts'));
         }
       }
 
       if (currentLines !== null) parts.push(currentLines.join('\n').trim());
       if (expectedTotal === null || parts.length !== expectedTotal) {
-        throw new Error(`Получено ${parts.length} из ${expectedTotal || '?'} частей. Добавьте недостающие сообщения и вставьте все части вместе.`);
+        throw new Error(tr('missingParts', { received: parts.length, total: expectedTotal || '?' }));
       }
-      if (parts.some(part => !part)) throw new Error('Одна из частей словесного кода пустая.');
+      if (parts.some(part => !part)) throw new Error(tr('emptyPart'));
       return parts.join('\n');
     }
 
     async function decodeWords(source) {
       const completeSource = unwrapEncodedMessages(source);
       const tokens = completeSource.trim().toLocaleLowerCase('ru').split(/\s+/);
-      if (tokens.length <= MAGIC.length + LENGTH_DIGITS || !MAGIC.every((word, index) => tokens[index] === word)) {
-        throw new Error('Неверный заголовок словесного кода. Вставьте полный текст, созданный этим конвертером.');
+      if (tokens.length <= SEED_WORD_COUNT + LENGTH_DIGITS) throw new Error(tr('headerError'));
+
+      const seedA = WORD_TO_INDEX.get(tokens[0]);
+      const seedB = WORD_TO_INDEX.get(tokens[1]);
+      if (seedA === undefined || seedB === undefined || seedA === seedB) {
+        throw new Error(tr('headerError'));
       }
 
-      const payload = tokens.slice(MAGIC.length);
-      const sequenceState = createSequenceState();
+      const payload = tokens.slice(SEED_WORD_COUNT);
+      const sequenceState = createSequenceState(seedA, seedB);
       let cursor = 0;
       let compressedLength = 0;
       for (let i = 0; i < LENGTH_DIGITS; i++) {
         const wordIndex = WORD_TO_INDEX.get(payload[cursor++]);
-        if (wordIndex === undefined) throw new Error(`Неизвестное слово «${payload[cursor - 1]}».`);
+        if (wordIndex === undefined) throw new Error(tr('unknownWord', { word: payload[cursor - 1] }));
         compressedLength = compressedLength * RADIX + decodeWordIndexAsDigit(wordIndex, sequenceState);
       }
       if (!Number.isSafeInteger(compressedLength) || compressedLength < 1 || compressedLength > MAX_DATA_BYTES + 65536) {
-        throw new Error('Некорректная длина данных или повреждённый код.');
+        throw new Error(tr('invalidLength'));
       }
 
       const compressed = new Uint8Array(compressedLength);
@@ -724,38 +859,38 @@
         const digitCount = BLOCK_DIGIT_COUNTS[blockLength];
         let value = 0n;
         for (let i = 0; i < digitCount; i++) {
-          if (cursor >= payload.length) throw new Error('Код неполный: не хватает слов в конце.');
+          if (cursor >= payload.length) throw new Error(tr('incomplete'));
           const token = payload[cursor++];
           const wordIndex = WORD_TO_INDEX.get(token);
-          if (wordIndex === undefined) throw new Error(`Неизвестное слово «${token}». Возможно, текст повреждён.`);
+          if (wordIndex === undefined) throw new Error(tr('unknownWordDamaged', { word: token }));
           const digit = decodeWordIndexAsDigit(wordIndex, sequenceState);
           value = value * RADIX_BIG + BigInt(digit);
         }
 
         const maxValue = 1n << BigInt(blockLength * 8);
-        if (value >= maxValue) throw new Error('Повреждённый блок данных. Проверьте текст.');
+        if (value >= maxValue) throw new Error(tr('damagedBlock'));
         for (let i = blockLength - 1; i >= 0; i--) {
           compressed[outputOffset + i] = Number(value & 255n);
           value >>= 8n;
         }
-        if (value !== 0n) throw new Error('Не удалось восстановить блок данных.');
+        if (value !== 0n) throw new Error(tr('restoreBlock'));
         outputOffset += blockLength;
       }
 
-      if (cursor !== payload.length) throw new Error('В коде есть лишние слова. Возможно, текст был изменён.');
+      if (cursor !== payload.length) throw new Error(tr('extraWords'));
 
       let decompressed;
       try {
         decompressed = await streamTransform(compressed, DecompressionStream, 'gzip');
       } catch (_) {
-        throw new Error('Не удалось восстановить данные: текст неполный, изменён или повреждён.');
+        throw new Error(tr('decompressError'));
       }
 
       let compacted;
       try {
         compacted = new TextDecoder('utf-8', { fatal: true }).decode(decompressed);
       } catch (_) {
-        throw new Error('Восстановленные данные не являются корректным UTF-8 текстом.');
+        throw new Error(tr('utfError'));
       }
       return expandAndRestore(compacted);
     }
@@ -769,7 +904,7 @@
         } catch (error) {
           if (taskRevision === revisions[direction]) {
             const field = direction === 'encode' ? configInput : wordsInput;
-            setFieldState(field, error.message || 'Не удалось выполнить преобразование.', 'error');
+            setFieldState(field, error.message || tr('genericError'), 'error');
           }
         }
       }, 110);
@@ -823,9 +958,9 @@
 
     function updateWordsCopyButton() {
       if (encodedMessages.length > 1) {
-        copyWords.textContent = `Скопировать часть ${nextEncodedMessage + 1}/${encodedMessages.length}`;
+        copyWords.textContent = tr('copyPart', { n: nextEncodedMessage + 1, total: encodedMessages.length });
       } else {
-        copyWords.textContent = 'Скопировать';
+        copyWords.textContent = tr('copy');
       }
     }
 
@@ -845,7 +980,7 @@
       temporaryField.select();
       const copied = document.execCommand('copy');
       temporaryField.remove();
-      if (!copied) throw new Error('Браузер не разрешил доступ к буферу обмена.');
+      if (!copied) throw new Error(tr('copyError'));
     }
 
     async function copyFrom(textarea, button, value = textarea.value, afterCopy = null) {
@@ -855,15 +990,15 @@
         if (afterCopy) {
           afterCopy();
         } else {
-          button.textContent = 'Скопировано';
+          button.textContent = tr('copied');
         }
         clearTimeout(copyTimers.get(button));
         copyTimers.set(button, setTimeout(() => {
           if (button === copyWords) updateWordsCopyButton();
-          else button.textContent = 'Скопировать';
+          else button.textContent = tr('copy');
         }, 1300));
       } catch (error) {
-        setFieldState(textarea, error.message || 'Не удалось скопировать текст.', 'error');
+        setFieldState(textarea, error.message || tr('copyFailed'), 'error');
       }
     }
 
@@ -876,12 +1011,12 @@
         await writeClipboardText(encodedMessages[currentIndex]);
         nextEncodedMessage = total > 1 ? (currentIndex + 1) % total : 0;
         copyWords.textContent = total > 1
-          ? `Скопировано ${currentIndex + 1}/${total}`
-          : 'Скопировано';
+          ? tr('copiedPart', { n: currentIndex + 1, total })
+          : tr('copied');
         clearTimeout(copyTimers.get(copyWords));
         copyTimers.set(copyWords, setTimeout(updateWordsCopyButton, 1300));
       } catch (error) {
-        setFieldState(wordsOutput, error.message || 'Не удалось скопировать текст.', 'error');
+        setFieldState(wordsOutput, error.message || tr('copyFailed'), 'error');
       } finally {
         wordsCopyInProgress = false;
       }
