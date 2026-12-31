@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Бесплатный двусторонний конвертер VPN-конфигов VLESS, AmneziaWG, WireGuard и других протоколов в русские слова для передачи через MAX, VK, Яндекс, Авито и личные сообщения.">
+  <meta name="keywords" content="конвертер конфигов в русские слова, conf2words, conf2ruwords, кодирование VPN конфигов, словесный код, передача VPN конфигов через мессенджеры, обход блокировок в России, обход блокировок, закодированные сообщения, зашифрованные сообщения, VLESS, VMess, Trojan, Shadowsocks, Amnezia, AmneziaWG, WireGuard, Xray, REALITY, Reality, Hysteria2, TUIC, OpenVPN, Happ, Incy, v2rayNG, NekoBox, Hiddify, v2rayTun, Streisand, MAX, Макс, бот MAX, VK, ВКонтакте, ВК, бот VK, Telegram, Телеграм, Яндекс Мессенджер, Яндекс, Авито, Одноклассники, OK, ТамТам, веник, venik">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <meta name="googlebot" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <meta name="application-name" content="Конвертер конфигов в русские слова">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Конвертер конфигов в русские слова">
+  <meta property="og:title" content="Конвертер конфигов в русские слова">
+  <meta property="og:description" content="Двустороннее кодирование VPN-конфигураций VLESS, AmneziaWG, WireGuard и других протоколов в русские слова для передачи через MAX, VK, Telegram и другие мессенджеры.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Конвертер конфигов в русские слова">
+  <meta name="twitter:description" content="Кодируйте VPN-конфиги в русские слова и восстанавливайте их обратно. Для MAX, VK, Telegram, Яндекс Мессенджера, Авито и личных чатов.">
+
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Конвертер конфигов в русские слова</title>
+
+  <!-- После публикации укажите фактический адрес сайта и при необходимости добавьте canonical и og:url. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Конвертер конфигов в русские слова",
+    "alternateName": ["conf2words", "conf2ruwords", "веник", "venik"],
+    "inLanguage": "ru",
+    "description": "Бесплатный двусторонний конвертер VPN-конфигураций VLESS, VMess, Trojan, Shadowsocks, AmneziaWG и WireGuard в русские слова для обмена через мессенджеры.",
+    "potentialAction": {
+      "@type": "UseAction",
+      "name": "Преобразовать конфигурацию в словесный код"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Конвертер конфигов в русские слова",
+    "alternateName": "conf2ruwords",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Любая система с современным браузером",
+    "inLanguage": "ru",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    },
+    "description": "Браузерный инструмент для двустороннего кодирования текстовых VPN-конфигураций в последовательности русских слов и обратного восстановления. Помогает передавать конфиги через MAX, ВКонтакте, Telegram, Яндекс Мессенджер, Авито и другие чаты. Кодирование не является криптографическим шифрованием.",
+    "featureList": [
+      "Двустороннее преобразование конфигураций и словесного кода",
+      "VLESS, VMess, Trojan, Shadowsocks, AmneziaWG и WireGuard",
+      "Разбиение длинного результата на части для отправки сообщениями",
+      "Работа непосредственно в браузере без серверной обработки"
+    ],
+    "keywords": "VLESS, AmneziaWG, WireGuard, обход блокировок, MAX, VK, Telegram, Яндекс Мессенджер, Авито, Happ, Incy, веник, venik"
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1118;
+      --header: #0d151f;
+      --surface: #121d29;
+      --field: #0c1621;
+      --field-border: #2b3b4d;
+      --text: #e6edf5;
+      --muted: #afbdcc;
+      --placeholder: #75869b;
+      --accent: #8bdfc9;
+      --accent-hover: #b5f1e0;
+      --accent-active: #68c9b0;
+      --accent-ink: #10231f;
+      --error: #ff8295;
+    }
+
+    html, button, textarea {
+      font-family: "Golos Text", "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      padding: 0;
+      margin: 0;
+      border: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      min-height: 100%;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    button {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      padding: 0.5rem;
+      border: 0;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    *::selection {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    button:hover {
+      background-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    button:active {
+      background-color: var(--accent-active);
+      color: var(--accent-ink);
+    }
+
+    button:focus-visible,
+    .telegram-link:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+
+    span { color: var(--accent); }
+
+    header { background-color: var(--header); }
+
+    header > *, #content > * {
+      width: 90%;
+      margin: 0 auto;
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+    }
+
+    #content { background-color: var(--surface); }
+
+    .textAreaWrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: stretch;
+      align-content: stretch;
+    }
+
+    .input, .output {
+      flex-basis: 98%;
+      margin: 0 0 0 1%;
+      position: relative;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .input p, .output p {
+      padding: 0 0 0.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    textarea {
+      display: block;
+      resize: none;
+      width: 100%;
+      height: 300px;
+      min-height: 180px;
+      font-size: 13px;
+      line-height: 1.45;
+      background-color: var(--field);
+      color: var(--text);
+      padding: 8px;
+      border: 1px solid var(--field-border);
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea::placeholder { color: var(--placeholder); opacity: 1; }
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgb(139 223 201 / 12%);
+    }
+    textarea[readonly] { cursor: text; }
+    textarea[data-state="error"] {
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+
+    [name="copy"] {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      border-radius: 6px 0 6px 0;
+    }
+
+    .telegram-cta-slot {
+      width: 90%;
+      margin: 0 auto;
+      padding: 0.9rem 0 1.15rem;
+      text-align: center;
+    }
+
+    .telegram-cta {
+      display: inline-block;
+      max-width: 760px;
+      padding: 0.85rem 1.35rem;
+      border: 1px solid rgb(139 223 201 / 28%);
+      border-radius: 12px;
+      background: linear-gradient(110deg, rgb(139 223 201 / 9%), rgb(112 151 190 / 10%));
+      color: var(--accent);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.45;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 8px 26px rgb(0 0 0 / 14%);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .telegram-cta:hover {
+      border-color: var(--accent);
+      background: linear-gradient(110deg, rgb(139 223 201 / 14%), rgb(112 151 190 / 15%));
+      transform: translateY(-1px);
+    }
+
+    .telegram-slot {
+      display: flex;
+      justify-content: center;
+      padding: 0.8rem 0 1rem;
+    }
+
+    .telegram-link {
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      color: #229ed9;
+      background-color: #ffffff;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .telegram-link:hover { transform: scale(1.06); }
+    .telegram-link svg { display: block; width: 25px; height: 25px; }
+
+    @media (min-width: 768px) {
+      .input, .output { flex-basis: 49%; }
+    }
+
+    @media (max-width: 767px) {
+      header h1 { font-size: 1.7rem; }
+      textarea { height: 260px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Конвертер конфигов <span>в русские слова</span></h1>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="textAreaWrapper configToWords" aria-label="Конвертация конфигурации в словесный код">
+      <div class="input">
+        <p>Ваш код конфигурации</p>
+        <textarea id="configInput" name="input" rows="20" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Ваш код конфигурации" placeholder="Вставьте конфигурацию…"></textarea>
+      </div>
+      <div class="output">
+        <p>Словесный код</p>
+        <textarea id="wordsOutput" name="output" rows="20" spellcheck="false" readonly aria-label="Словесный код" title="Если код длиннее лимита одного сообщения, он автоматически делится на нумерованные части. Кнопка копирует части по одной." placeholder="Здесь появится словесный код…"></textarea>
+        <button name="copy" id="copyWords" type="button">Скопировать</button>
+      </div>
+    </section>
+
+    <div class="telegram-cta-slot">
+      <a class="telegram-cta" href="https://t.me/venik2027/6" target="_blank" rel="noopener noreferrer">
+        Сам HTML конвертер (файл), готовые коды для ботов MAX и VK в Telegram
+      </a>
+    </div>
+
+    <section class="textAreaWrapper wordsToConfig" aria-label="Обратная конвертация словесного кода в конфигурацию">
+      <div class="input">
+        <p>Ваш словесный код</p>
+        <textarea id="wordsInput" name="input" rows="20" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Ваш словесный код" placeholder="Вставьте словесный код…"></textarea>
+      </div>
+      <div class="output">
+        <p>Код конфигурации</p>
+        <textarea id="configOutput" name="output" rows="20" spellcheck="false" readonly aria-label="Восстановленная конфигурация" placeholder="Здесь появится конфигурация…"></textarea>
+        <button name="copy" id="copyConfig" type="button">Скопировать</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="telegram-slot">
+    <a class="telegram-link" href="https://t.me/venik2027" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 4.35 18.5 19.4c-.24 1.06-.87 1.32-1.77.82l-4.9-3.61-2.36 2.27c-.26.26-.48.48-.98.48l.35-4.98 9.07-8.2c.4-.35-.09-.55-.62-.2L6.08 13.1l-4.82-1.5c-1.05-.33-1.07-1.05.22-1.56L20.34 3.2c.87-.32 1.64.21 1.36 1.15Z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    'use strict';
+
+    // 1024 уникальных русских слова: короткие служебные слова, местоимения, глаголы и общеупотребительная лексика.
+    // Имена собственные в словарь не включены.
+    const WORDS = `
+      я и а в к с у о ты он мы вы ее её им ей та те но да же ли бы не ни уж во ко со об на за до от из по их ль ум ах ох ух эх ой ну эй шея ухо вне оба тип рот оно она они его нас вас ими мне ему мой моя мое моё мои наш ваш эта это эти тот вся всё все кто что чей чья чье чьи сам или вот вон мол как обо под над при про без для изо где так там тут был дай жду обе уже еще ещё мог иду шел шёл шла шло шли дам дал дом мир год лет дня дню дни час раз миг век лес сад вод еда еду чай чая сок сыр суп сын муж уши уха нос рта бок ума низ ряд пол ход шаг код имя бит вид нам два две три сто ага ищу круг рука роль день храм мать снег клуб глаз хотя метр мера мама река либо явно плюс счет ночь курс ключ порт сеть поле файл окно меня тебя тебе нами вами себя твой твоя твое твоё твои наша наше наши ваша ваше ваши свой своя свое своё свои этот весь иной иная иное иные сама само сами если пока зато даже ведь лишь едва мимо ради вниз куда ныне выше ниже дома быть есть была было были буду могу надо идет идёт идут идти живу жили дать дает даёт дали бери взял ждет ждёт вижу мной тому один одна одно одни тоже мало чаще реже сюда туда стал пора хочу знаю идем идём ушел ушёл ушла ушли дашь даст дала дало беру ждем ждём ждут живи дому мира миру года году годы днем днём ночи утро утра часа часу часы раза разу разы срок мига века веку путь пути дело дела делу вещь вещи пара пары мест село села поля леса сада вода воды хлеб кофе соль соли сока мясо мясу рыба рыбы яйцо яйца сыра супа мамы папа папы отец отца брат сына дочь дети друг люди жена руки руку нога ноги ногу носу лицо лица тело тела бока речь речи язык звук свет тень тени цвет вкус верх край края угол угла ряда ряды пола стол стул окна вход шаги след знак счёт лист сети сайт кода коду узел узла байт блок бита типа вида цена цены цель цели план шага этап итог суть сути факт тема темы хуже тихо ясно рано трое пять семь ноль нуль алло окей стою сижу лежу уйти едет едем едут ищет ждал труд игра игры урок тест волос число разум кусок нечто осень успех игрок знать дверь скоро пусть рамка кухня белый вчера домой пятый левый стена легко точка никто везде норма честь пункт образ рынок снова песня менее закон связь адрес ответ экран такой такая такое такие любые любой любая любое самый чтобы также прямо почти разве будто через между около после перед среди вдоль возле кроме путем путём вверх зачем здесь всюду нигде давно тогда затем потом сразу опять часто редко рядом назад прочь будет будут может можно нужно стоит живет живёт брать взять взяла взяли делай делал ждать видел тобой собой моему этому какой какая какое какие когда очень много нынче позже снизу слева будем стану стала стало стали стать можем могут могла могли хочет хотим хотят хотел знает знаем знают видит видим видят слышу идешь дадим дадут берет берёт берем берём берут делаю ждешь живем живём живут домом домик ночью утром вечер время сроки мигом веков делом штука штуки часть части куска куски места месту город водой хлеба сахар брата друга парня семья семьи сосед гость гостя рукой ногой глаза глазу спина плечо плечи мысль мысли слово слова языка голос звуки света цвета запах центр круга точки линия линии стола стула двери стены крыша крыши выход следы знаки буква буквы цифра цифры числа счета счёта листа книга книги ручка ручки ключи замок замки сайты файлы текст порта логин имени пакет байта блока битов канал режим форма формы метод длина длины сумма суммы плана этапа итога смысл факта выбор поиск совет новый новая новое новые малый малая малое малые общий общая общее общие чужой чужая чужое чужие живой живая живое живые целый целая целое целые точно верно иначе лично тепло шесть треть давай ладно стоим стоят сидит сидим сидят лежит пойти зайти выйти войти ехать едешь скажу думаю думал люблю любит любим любят любил узнал понял найти нашел нашёл нашла нашли ищешь ждала ждали труда отдых учеба учёба уроки тесты сейчас другой неделя равный деньги трубка сигнал сквозь угодно личный кстати погода жертва платье печать нельзя список парень долгий память офицер ученик первый внутри помочь тонкий болеть ребята искать желать высота власть гореть голова сервер формат строка запрос данные кнопка каждый каждая каждое потому однако причем только именно словно пускай насчет насчёт поверх внутрь наружу откуда почему всегда иногда теперь вместе близко далеко вперед делала делали сделал делать нашему вашему твоему причём просто весьма совсем крайне больше меньше сперва оттуда отсюда где-то тут-то там-то вперёд прежде раньше сверху справа будешь будете станет станем станут статью можешь можете должен должна должно должны обязан хочешь хотите хотела хотели знаешь знаете видела видели видишь видите слышит слышим слышат пришел пришёл пришла пришли дадите берешь делает делаем делают живешь вечера местом города городу сахара сестра сестры дочери друзья соседа головы волосы сердце сердца голоса текста тексту строки адреса пароль пароля данных пакета ответа канала режима метода ссылка ссылки размер ширина ширины высоты задача задачи способ пример случай случая смысла вопрос выборы поиски помощь доступ старый старая старое старые верный верная верное верные нужный нужная нужное нужные важный важная важное важные первая первое первые второй вторая второе вторые третий третья третье третьи лучший лучшая лучшее лучшие плохой плохая плохое плохие полный полная полное полные пустой пустая пустое пустые равная равное равные разный разная разное разные быстро громко трудно сложно поздно четыре восемь девять десять тысяча привет извини прости стоять стоишь сидеть сидишь лежать лежишь прийти скажет скажем скажут сказал говорю думать думает думала думали любить любишь любила любили узнать узнала узнали понять поняла поняли работа работы играть выбора проект энергия рабочий милиция договор возраст впереди конечно процент детство
+    `.trim().split(/\s+/);
+
+    // Частые фрагменты протоколов заменяются однобайтовыми маркерами до gzip.
+    // Маркер 0x01 используется для экранирования управляющих символов исходника.
+    const PHRASES = [
+      'vless://', 'vmess://', 'trojan://', 'ss://', 'hysteria2://', 'tuic://', 'wireguard://', 'amneziawg://',
+      'security=reality', 'encryption=none', 'type=xhttp', 'host=', 'path=', 'sni=', 'fp=', 'pbk=', 'sid=',
+      'spx=', 'flow=', 'alpn=', 'x_padding_bytes=', 'PrivateKey', 'PublicKey', 'AllowedIPs', 'Endpoint',
+      'PersistentKeepalive', 'Address', 'DNS', 'PresharedKey', 'Jc='
+    ];
+
+    const MAGIC = ['начало'];
+    const ESC = '\u0001';
+    const MAX_DATA_BYTES = 8 * 1024 * 1024;
+    const RECENT_HISTORY_SIZE = 256;
+    const RADIX = WORDS.length - RECENT_HISTORY_SIZE;
+    const RADIX_BIG = BigInt(RADIX);
+    const LENGTH_DIGITS = 3;
+    const BLOCK_BYTES = 128;
+    // MAX ограничивает text 4000 символами; держим запас и выдаём части до 3900.
+    const MESSAGE_TEXT_LIMIT = 4000;
+    const MESSAGE_TARGET_LIMIT = 3900;
+    const PART_MARKER_PREFIX = '[[C2W:';
+    const WORD_TO_INDEX = new Map(WORDS.map((word, index) => [word, index]));
+    const PHRASE_TO_MARKER = new Map(PHRASES.map((phrase, index) => [phrase, String.fromCharCode(index + 2)]));
+    const MARKER_TO_PHRASE = new Map(PHRASES.map((phrase, index) => [index + 2, phrase]));
+
+    const BLOCK_DIGIT_COUNTS = new Uint16Array(BLOCK_BYTES + 1);
+    {
+      let capacity = 1n;
+      let digits = 0;
+      for (let byteLength = 1; byteLength <= BLOCK_BYTES; byteLength++) {
+        const required = 1n << BigInt(byteLength * 8);
+        while (capacity < required) {
+          capacity *= RADIX_BIG;
+          digits++;
+        }
+        BLOCK_DIGIT_COUNTS[byteLength] = digits;
+      }
+    }
+
+    const configInput = document.getElementById('configInput');
+    const wordsOutput = document.getElementById('wordsOutput');
+    const wordsInput = document.getElementById('wordsInput');
+    const configOutput = document.getElementById('configOutput');
+    const copyWords = document.getElementById('copyWords');
+    const copyConfig = document.getElementById('copyConfig');
+
+    if (WORDS.length !== 1024 || WORD_TO_INDEX.size !== 1024 || PHRASES.length > 30 || RADIX !== 768) {
+      throw new Error('Внутренняя ошибка: словарь должен содержать 1024 уникальных слова.');
+    }
+
+    const revisions = { encode: 0, decode: 0 };
+    const timers = { encode: null, decode: null };
+    const copyTimers = new WeakMap();
+    let encodedMessages = [];
+    let nextEncodedMessage = 0;
+    let wordsCopyInProgress = false;
+
+    function setFieldState(field, message, state = 'idle') {
+      field.dataset.state = state;
+      if (message) field.title = message;
+      else field.removeAttribute('title');
+    }
+
+    function protectAndCompact(text) {
+      // Защищаем исходные управляющие символы, включая табы и переводы строк.
+      let result = text.replace(/[\u0000-\u001F]/g, ch => ESC + ch);
+      // Точные подстроки заменяются на отдельные байтовые маркеры.
+      for (const [phrase, marker] of PHRASE_TO_MARKER) {
+        result = result.split(phrase).join(marker);
+      }
+      return result;
+    }
+
+    function expandAndRestore(text) {
+      let result = '';
+      for (let i = 0; i < text.length; i++) {
+        const code = text.charCodeAt(i);
+        if (code === 1) {
+          if (i + 1 >= text.length) throw new Error('Повреждён управляющий символ в данных.');
+          result += text[i + 1];
+          i++;
+        } else if (MARKER_TO_PHRASE.has(code)) {
+          result += MARKER_TO_PHRASE.get(code);
+        } else {
+          result += text[i];
+        }
+      }
+      return result;
+    }
+
+    async function streamTransform(bytes, StreamClass, format, maxOutputBytes = MAX_DATA_BYTES) {
+      if (typeof StreamClass !== 'function') {
+        throw new Error('Браузер не поддерживает встроенное сжатие. Откройте страницу в актуальном Chrome, Edge, Firefox или Safari.');
+      }
+      const stream = new StreamClass(format);
+      const reader = stream.readable.getReader();
+      const writer = stream.writable.getWriter();
+      const chunks = [];
+      let total = 0;
+
+      const readPromise = (async () => {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > maxOutputBytes) {
+            await reader.cancel();
+            throw new Error('Размер данных превышает 8 МБ. Уменьшите конфигурацию.');
+          }
+          chunks.push(value);
+        }
+        const output = new Uint8Array(total);
+        let offset = 0;
+        for (const chunk of chunks) { output.set(chunk, offset); offset += chunk.byteLength; }
+        return output;
+      })();
+      const writePromise = (async () => {
+        await writer.write(bytes);
+        await writer.close();
+      })();
+      const [, output] = await Promise.all([writePromise, readPromise]);
+      return output;
+    }
+
+    // Каждый токен выбирается из 768 слов, исключая 256 последних.
+    // Блоки байтов переводятся целиком в основание 768, поэтому один токен
+    // несёт около 9,6 бит вместо прежних 8 бит на слово.
+    function fenwickAdd(tree, index, delta) {
+      for (let i = index + 1; i < tree.length; i += i & -i) tree[i] += delta;
+    }
+
+    function fenwickPrefix(tree, endExclusive) {
+      let sum = 0;
+      for (let i = endExclusive; i > 0; i -= i & -i) sum += tree[i];
+      return sum;
+    }
+
+    function fenwickFindByOrder(tree, order) {
+      let index = 0;
+      let remaining = order + 1;
+      for (let bit = WORDS.length; bit > 0; bit >>= 1) {
+        const next = index + bit;
+        if (next < tree.length && tree[next] < remaining) {
+          index = next;
+          remaining -= tree[next];
+        }
+      }
+      return index;
+    }
+
+    function createSequenceState() {
+      const available = new Uint8Array(WORDS.length);
+      const tree = new Int16Array(WORDS.length + 1);
+      const history = new Uint16Array(RECENT_HISTORY_SIZE);
+      const seedStart = WORDS.length - RECENT_HISTORY_SIZE;
+      for (let i = 0; i < RECENT_HISTORY_SIZE; i++) history[i] = seedStart + i;
+      for (let i = 0; i < seedStart; i++) {
+        available[i] = 1;
+        fenwickAdd(tree, i, 1);
+      }
+      return { available, tree, history, historyPosition: 0 };
+    }
+
+    function updateSequenceState(state, wordIndex) {
+      const oldestIndex = state.history[state.historyPosition];
+      state.available[oldestIndex] = 1;
+      fenwickAdd(state.tree, oldestIndex, 1);
+      state.available[wordIndex] = 0;
+      fenwickAdd(state.tree, wordIndex, -1);
+      state.history[state.historyPosition] = wordIndex;
+      state.historyPosition = (state.historyPosition + 1) % RECENT_HISTORY_SIZE;
+    }
+
+    function encodeDigitAsWordIndex(digit, state) {
+      if (!Number.isInteger(digit) || digit < 0 || digit >= RADIX) {
+        throw new Error('Внутренняя ошибка упаковки данных.');
+      }
+      const wordIndex = fenwickFindByOrder(state.tree, digit);
+      if (!state.available[wordIndex]) throw new Error('Внутренняя ошибка выбора слова.');
+      updateSequenceState(state, wordIndex);
+      return wordIndex;
+    }
+
+    function decodeWordIndexAsDigit(wordIndex, state) {
+      if (!state.available[wordIndex]) {
+        throw new Error('Повтор слова в пределах 256 позиций: возможно, текст повреждён или изменён.');
+      }
+      const digit = fenwickPrefix(state.tree, wordIndex);
+      updateSequenceState(state, wordIndex);
+      return digit;
+    }
+
+    function numberToBaseDigits(number, count) {
+      let value = BigInt(number);
+      const digits = new Array(count);
+      for (let i = count - 1; i >= 0; i--) {
+        digits[i] = Number(value % RADIX_BIG);
+        value /= RADIX_BIG;
+      }
+      if (value !== 0n) throw new Error('Слишком большой объём данных для заголовка.');
+      return digits;
+    }
+
+    function bytesToBigInt(bytes, start, length) {
+      let value = 0n;
+      for (let i = start; i < start + length; i++) {
+        value = (value << 8n) | BigInt(bytes[i]);
+      }
+      return value;
+    }
+
+    function bigIntToBaseDigits(value, count) {
+      const digits = new Array(count);
+      let remaining = value;
+      for (let i = count - 1; i >= 0; i--) {
+        digits[i] = Number(remaining % RADIX_BIG);
+        remaining /= RADIX_BIG;
+      }
+      if (remaining !== 0n) throw new Error('Внутренняя ошибка упаковки блока.');
+      return digits;
+    }
+
+    async function encodeConfig(source) {
+      const compacted = protectAndCompact(source);
+      const utf8 = new TextEncoder().encode(compacted);
+      if (utf8.byteLength > MAX_DATA_BYTES) throw new Error('Размер конфигурации превышает 8 МБ.');
+      const compressed = await streamTransform(utf8, CompressionStream, 'gzip', MAX_DATA_BYTES + 65536);
+      const sequenceState = createSequenceState();
+      const tokens = MAGIC.slice();
+
+      // Длина сжатого потока записывается тремя цифрами основания 768.
+      for (const digit of numberToBaseDigits(compressed.length, LENGTH_DIGITS)) {
+        tokens.push(WORDS[encodeDigitAsWordIndex(digit, sequenceState)]);
+      }
+
+      // Каждые 128 байт упаковываются примерно в 107 словесных токенов.
+      for (let offset = 0; offset < compressed.length; offset += BLOCK_BYTES) {
+        const blockLength = Math.min(BLOCK_BYTES, compressed.length - offset);
+        const value = bytesToBigInt(compressed, offset, blockLength);
+        const digitCount = BLOCK_DIGIT_COUNTS[blockLength];
+        for (const digit of bigIntToBaseDigits(value, digitCount)) {
+          tokens.push(WORDS[encodeDigitAsWordIndex(digit, sequenceState)]);
+        }
+      }
+
+      return formatEncodedMessages(tokens);
+    }
+
+    function createWordLines(tokens) {
+      const lines = [];
+      for (let i = 0; i < tokens.length; i += 14) {
+        lines.push(tokens.slice(i, i + 14).join(' '));
+      }
+      return lines;
+    }
+
+    function packLinesIntoMessages(lines, maxContentLength) {
+      const messages = [];
+      let currentLines = [];
+      let currentLength = 0;
+
+      for (const line of lines) {
+        const nextLength = currentLines.length ? currentLength + 1 + line.length : line.length;
+        if (nextLength > maxContentLength && currentLines.length) {
+          messages.push(currentLines.join('\n'));
+          currentLines = [];
+          currentLength = 0;
+        }
+        if (line.length > maxContentLength) {
+          throw new Error('Одна строка словесного кода превышает допустимую длину сообщения.');
+        }
+        currentLines.push(line);
+        currentLength = currentLines.length === 1 ? line.length : currentLength + 1 + line.length;
+      }
+
+      if (currentLines.length) messages.push(currentLines.join('\n'));
+      return messages;
+    }
+
+    function formatEncodedMessages(tokens) {
+      const lines = createWordLines(tokens);
+      let messages = packLinesIntoMessages(lines, MESSAGE_TARGET_LIMIT);
+
+      // Короткий код остаётся обычным текстом без служебной разметки.
+      if (messages.length === 1) {
+        return { text: messages[0], messages };
+      }
+
+      // Подбираем точный бюджет контента с учётом длины нумерации частей.
+      // Так почти весь лимит 3900 символов остаётся полезному словесному коду.
+      let estimatedTotal = messages.length;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const longestHeader = `${PART_MARKER_PREFIX}${estimatedTotal}/${estimatedTotal}]]\n`;
+        const contentLimit = MESSAGE_TARGET_LIMIT - longestHeader.length;
+        messages = packLinesIntoMessages(lines, contentLimit);
+        if (messages.length === estimatedTotal) break;
+        estimatedTotal = messages.length;
+      }
+
+      const total = messages.length;
+      const markedMessages = messages.map((message, index) => {
+        const marked = `${PART_MARKER_PREFIX}${index + 1}/${total}]]\n${message}`;
+        if (marked.length > MESSAGE_TARGET_LIMIT || marked.length > MESSAGE_TEXT_LIMIT) {
+          throw new Error('Внутренняя ошибка: часть словесного кода превышает лимит сообщения.');
+        }
+        return marked;
+      });
+
+      return { text: markedMessages.join('\n\n'), messages: markedMessages };
+    }
+
+    function unwrapEncodedMessages(source) {
+      const normalized = source.replace(/\r\n?/g, '\n');
+      const lines = normalized.split('\n');
+      const markerPattern = /^\[\[C2W:(\d+)\/(\d+)\]\]$/i;
+      const hasMarker = lines.some(line => markerPattern.test(line.trim()));
+      if (!hasMarker) return source;
+
+      const parts = [];
+      let currentLines = null;
+      let expectedTotal = null;
+      let expectedPart = 1;
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        const match = markerPattern.exec(trimmed);
+        if (match) {
+          if (currentLines !== null) parts.push(currentLines.join('\n').trim());
+          const partNumber = Number(match[1]);
+          const total = Number(match[2]);
+          if (!Number.isSafeInteger(partNumber) || !Number.isSafeInteger(total) || total < 2 || partNumber < 1 || partNumber > total) {
+            throw new Error('Некорректный маркер части словесного кода.');
+          }
+          if (expectedTotal === null) expectedTotal = total;
+          if (total !== expectedTotal) throw new Error('У частей словесного кода не совпадает общее количество.');
+          if (partNumber !== expectedPart) {
+            throw new Error(`Нарушен порядок частей: ожидалась часть ${expectedPart}/${expectedTotal}, получена ${partNumber}/${total}.`);
+          }
+          expectedPart++;
+          currentLines = [];
+        } else if (currentLines !== null) {
+          currentLines.push(line);
+        } else if (trimmed) {
+          throw new Error('Перед первой частью найден посторонний текст. Вставьте все части словесного кода целиком.');
+        }
+      }
+
+      if (currentLines !== null) parts.push(currentLines.join('\n').trim());
+      if (expectedTotal === null || parts.length !== expectedTotal) {
+        throw new Error(`Получено ${parts.length} из ${expectedTotal || '?'} частей. Добавьте недостающие сообщения и вставьте все части вместе.`);
+      }
+      if (parts.some(part => !part)) throw new Error('Одна из частей словесного кода пустая.');
+      return parts.join('\n');
+    }
+
+    async function decodeWords(source) {
+      const completeSource = unwrapEncodedMessages(source);
+      const tokens = completeSource.trim().toLocaleLowerCase('ru').split(/\s+/);
+      if (tokens.length <= MAGIC.length + LENGTH_DIGITS || !MAGIC.every((word, index) => tokens[index] === word)) {
+        throw new Error('Неверный заголовок словесного кода. Вставьте полный текст, созданный этим конвертером.');
+      }
+
+      const payload = tokens.slice(MAGIC.length);
+      const sequenceState = createSequenceState();
+      let cursor = 0;
+      let compressedLength = 0;
+      for (let i = 0; i < LENGTH_DIGITS; i++) {
+        const wordIndex = WORD_TO_INDEX.get(payload[cursor++]);
+        if (wordIndex === undefined) throw new Error(`Неизвестное слово «${payload[cursor - 1]}».`);
+        compressedLength = compressedLength * RADIX + decodeWordIndexAsDigit(wordIndex, sequenceState);
+      }
+      if (!Number.isSafeInteger(compressedLength) || compressedLength < 1 || compressedLength > MAX_DATA_BYTES + 65536) {
+        throw new Error('Некорректная длина данных или повреждённый код.');
+      }
+
+      const compressed = new Uint8Array(compressedLength);
+      let outputOffset = 0;
+      while (outputOffset < compressedLength) {
+        const blockLength = Math.min(BLOCK_BYTES, compressedLength - outputOffset);
+        const digitCount = BLOCK_DIGIT_COUNTS[blockLength];
+        let value = 0n;
+        for (let i = 0; i < digitCount; i++) {
+          if (cursor >= payload.length) throw new Error('Код неполный: не хватает слов в конце.');
+          const token = payload[cursor++];
+          const wordIndex = WORD_TO_INDEX.get(token);
+          if (wordIndex === undefined) throw new Error(`Неизвестное слово «${token}». Возможно, текст повреждён.`);
+          const digit = decodeWordIndexAsDigit(wordIndex, sequenceState);
+          value = value * RADIX_BIG + BigInt(digit);
+        }
+
+        const maxValue = 1n << BigInt(blockLength * 8);
+        if (value >= maxValue) throw new Error('Повреждённый блок данных. Проверьте текст.');
+        for (let i = blockLength - 1; i >= 0; i--) {
+          compressed[outputOffset + i] = Number(value & 255n);
+          value >>= 8n;
+        }
+        if (value !== 0n) throw new Error('Не удалось восстановить блок данных.');
+        outputOffset += blockLength;
+      }
+
+      if (cursor !== payload.length) throw new Error('В коде есть лишние слова. Возможно, текст был изменён.');
+
+      let decompressed;
+      try {
+        decompressed = await streamTransform(compressed, DecompressionStream, 'gzip');
+      } catch (_) {
+        throw new Error('Не удалось восстановить данные: текст неполный, изменён или повреждён.');
+      }
+
+      let compacted;
+      try {
+        compacted = new TextDecoder('utf-8', { fatal: true }).decode(decompressed);
+      } catch (_) {
+        throw new Error('Восстановленные данные не являются корректным UTF-8 текстом.');
+      }
+      return expandAndRestore(compacted);
+    }
+
+    function schedule(direction, task) {
+      clearTimeout(timers[direction]);
+      const taskRevision = ++revisions[direction];
+      timers[direction] = setTimeout(async () => {
+        try {
+          await task(taskRevision);
+        } catch (error) {
+          if (taskRevision === revisions[direction]) {
+            const field = direction === 'encode' ? configInput : wordsInput;
+            setFieldState(field, error.message || 'Не удалось выполнить преобразование.', 'error');
+          }
+        }
+      }, 110);
+    }
+
+    configInput.addEventListener('input', () => {
+      const value = configInput.value;
+      if (!value) {
+        ++revisions.encode;
+        clearTimeout(timers.encode);
+        wordsOutput.value = '';
+        encodedMessages = [];
+        nextEncodedMessage = 0;
+        updateWordsCopyButton();
+        setFieldState(configInput, '');
+        return;
+      }
+      setFieldState(configInput, '');
+      encodedMessages = [];
+      nextEncodedMessage = 0;
+      wordsOutput.value = '';
+      updateWordsCopyButton();
+      schedule('encode', async taskRevision => {
+        const encoded = await encodeConfig(value);
+        if (taskRevision !== revisions.encode) return;
+        encodedMessages = encoded.messages;
+        nextEncodedMessage = 0;
+        wordsOutput.value = encoded.text;
+        updateWordsCopyButton();
+        setFieldState(configInput, '');
+      });
+    });
+
+    wordsInput.addEventListener('input', () => {
+      const value = wordsInput.value;
+      if (!value.trim()) {
+        ++revisions.decode;
+        clearTimeout(timers.decode);
+        configOutput.value = '';
+        setFieldState(wordsInput, '');
+        return;
+      }
+      setFieldState(wordsInput, '');
+      schedule('decode', async taskRevision => {
+        const decoded = await decodeWords(value);
+        if (taskRevision !== revisions.decode) return;
+        configOutput.value = decoded;
+        setFieldState(wordsInput, '');
+      });
+    });
+
+    function updateWordsCopyButton() {
+      if (encodedMessages.length > 1) {
+        copyWords.textContent = `Скопировать часть ${nextEncodedMessage + 1}/${encodedMessages.length}`;
+      } else {
+        copyWords.textContent = 'Скопировать';
+      }
+    }
+
+    async function writeClipboardText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        return;
+      }
+
+      const temporaryField = document.createElement('textarea');
+      temporaryField.value = value;
+      temporaryField.setAttribute('readonly', '');
+      temporaryField.style.position = 'fixed';
+      temporaryField.style.opacity = '0';
+      temporaryField.style.pointerEvents = 'none';
+      document.body.appendChild(temporaryField);
+      temporaryField.select();
+      const copied = document.execCommand('copy');
+      temporaryField.remove();
+      if (!copied) throw new Error('Браузер не разрешил доступ к буферу обмена.');
+    }
+
+    async function copyFrom(textarea, button, value = textarea.value, afterCopy = null) {
+      if (!value) return;
+      try {
+        await writeClipboardText(value);
+        if (afterCopy) {
+          afterCopy();
+        } else {
+          button.textContent = 'Скопировано';
+        }
+        clearTimeout(copyTimers.get(button));
+        copyTimers.set(button, setTimeout(() => {
+          if (button === copyWords) updateWordsCopyButton();
+          else button.textContent = 'Скопировать';
+        }, 1300));
+      } catch (error) {
+        setFieldState(textarea, error.message || 'Не удалось скопировать текст.', 'error');
+      }
+    }
+
+    async function copyNextWordsMessage() {
+      if (!encodedMessages.length || wordsCopyInProgress) return;
+      wordsCopyInProgress = true;
+      const total = encodedMessages.length;
+      const currentIndex = nextEncodedMessage;
+      try {
+        await writeClipboardText(encodedMessages[currentIndex]);
+        nextEncodedMessage = total > 1 ? (currentIndex + 1) % total : 0;
+        copyWords.textContent = total > 1
+          ? `Скопировано ${currentIndex + 1}/${total}`
+          : 'Скопировано';
+        clearTimeout(copyTimers.get(copyWords));
+        copyTimers.set(copyWords, setTimeout(updateWordsCopyButton, 1300));
+      } catch (error) {
+        setFieldState(wordsOutput, error.message || 'Не удалось скопировать текст.', 'error');
+      } finally {
+        wordsCopyInProgress = false;
+      }
+    }
+
+    copyWords.addEventListener('click', copyNextWordsMessage);
+    copyConfig.addEventListener('click', () => copyFrom(configOutput, copyConfig));
+
+    updateWordsCopyButton();
+  </script>
+</body>
+</html>
